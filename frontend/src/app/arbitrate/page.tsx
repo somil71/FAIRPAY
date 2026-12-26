@@ -200,7 +200,7 @@ function ArbitrationContent() {
                Security Protocol
             </span>
             <p className="text-sm font-body text-[var(--text-secondary)] opacity-80 leading-relaxed italic">
-              "Every ruling is recorded on the public ledger. Your trust score is calculated based on consensus alignment and historical accuracy."
+              &ldquo;Every ruling is recorded on the public ledger. Your trust score is calculated based on consensus alignment and historical accuracy.&rdquo;
             </p>
           </div>
         </aside>

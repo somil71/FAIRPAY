@@ -1,14 +1,15 @@
 "use client";
 import { useState, useEffect } from "react";
-import { useAccount, useConnect, useDisconnect } from "wagmi";
+import { useAccount, useConnect } from "wagmi";
 import { useAuth } from "@/hooks/useAuth";
+import { useGaslessWrite } from "@/hooks/useGaslessWrite";
 
 export default function WalletButton() {
   const [mounted, setMounted] = useState(false);
   const { address, isConnected } = useAccount();
   const { connect, connectors } = useConnect();
-  const { disconnect } = useDisconnect();
   const { login, logout, isAuthenticating, isAuthenticated } = useAuth();
+  const { isGasSponsored } = useGaslessWrite();
 
   useEffect(() => setMounted(true), []);
 
@@ -40,7 +41,12 @@ export default function WalletButton() {
     }
 
     return (
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-3">
+        {isGasSponsored && (
+          <span className="px-3 py-1 rounded-full text-[9px] font-mono font-bold uppercase tracking-widest bg-[var(--accent)]/15 text-[var(--accent)] border border-[var(--accent)]/30">
+            Gas Free
+          </span>
+        )}
         <div className="flex items-center gap-3 px-5 py-2 rounded-full bg-[var(--bg-elevated)] border border-[var(--border)] shadow-xl">
           <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] shadow-[0_0_12px_rgba(34,197,94,0.5)] animate-pulse" />
           <span className="text-[10px] font-mono font-bold tracking-widest text-[var(--text-primary)] uppercase">{address.slice(0, 6)}…{address.slice(-4)}</span>
@@ -58,12 +64,26 @@ export default function WalletButton() {
     );
   }
 
+  const smartWalletConnector = connectors.find((c) => c.id === "coinbaseWalletSDK") || connectors[0];
+  const browserConnector = connectors.find((c) => c.id === "injected") || connectors[1] || connectors[0];
+
   return (
-    <button
-      onClick={() => connect({ connector: connectors[0] })}
-      className="px-8 py-2.5 rounded-full text-[10px] font-bold tracking-[0.3em] bg-transparent text-[var(--text-primary)] border border-[var(--primary)] shadow-[0_0_20px_rgba(59,130,246,0.1)] hover:bg-[var(--primary)] hover:text-[var(--bg-dark)] hover:shadow-[0_0_30px_rgba(59,130,246,0.4)] transition-all duration-500 uppercase"
-    >
-      Connect Wallet
-    </button>
+    <div className="flex items-center gap-2">
+      <button
+        onClick={() => smartWalletConnector && connect({ connector: smartWalletConnector })}
+        className="px-5 py-2.5 rounded-full text-[10px] font-bold tracking-[0.2em] bg-[var(--primary)] text-[var(--bg-dark)] border border-[var(--primary)] shadow-[0_0_20px_rgba(59,130,246,0.2)] hover:scale-105 transition-all duration-300 uppercase"
+        title="Sign in with Passkey / Smart Wallet (No Extension, Gas Sponsored)"
+      >
+        Passkey Sign In
+      </button>
+      {browserConnector && browserConnector.id !== smartWalletConnector?.id && (
+        <button
+          onClick={() => connect({ connector: browserConnector })}
+          className="px-5 py-2.5 rounded-full text-[10px] font-bold tracking-[0.2em] bg-transparent text-[var(--text-primary)] border border-[var(--border-light)] hover:border-[var(--primary)] transition-all duration-300 uppercase"
+        >
+          Wallet
+        </button>
+      )}
+    </div>
   );
 }

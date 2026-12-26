@@ -205,7 +205,7 @@ export default function JobBoard() {
            <span className="text-[11px] font-mono font-bold text-[var(--accent)] uppercase tracking-[0.4em]">Verified Status</span>
            <h3 className="text-3xl font-bold tracking-tight">Become a Verified Protocol Freelancer</h3>
            <p className="text-base text-[var(--text-secondary)] opacity-80 leading-relaxed max-w-2xl italic">
-             "Bids submitted through the protocol are binding. Ensure your profile metadata and reputation NFTs are up-to-date for maximum trust ranking."
+             &ldquo;Bids submitted through the protocol are binding. Ensure your profile metadata and reputation NFTs are up-to-date for maximum trust ranking.&rdquo;
            </p>
         </div>
         {!isConnected ? (

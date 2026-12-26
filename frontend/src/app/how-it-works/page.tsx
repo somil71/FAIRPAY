@@ -87,7 +87,7 @@ export default function HowItWorks() {
               <h2 className="text-4xl font-bold font-display leading-[1.1] uppercase tracking-tight">The Partial <br /> Dispute Innovation.</h2>
               <p className="text-base font-body text-[var(--text-secondary)] opacity-80 leading-relaxed">
                 Standard escrows lock 100% of funds during a dispute. FairPay allows clients to 
-                dispute only the problematic portion. If you're happy with 70% of the work, 
+                dispute only the problematic portion. If you&apos;re happy with 70% of the work, 
                 that 70% releases <span className="text-[var(--accent)] font-bold italic">immediately</span>. 
                 Only the contested 30% enters arbitration.
               </p>

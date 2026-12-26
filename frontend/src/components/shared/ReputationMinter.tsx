@@ -47,7 +47,7 @@ export default function ReputationMinter({ milestoneTitle = "UI_Architecture_Spr
 
       <div className="flex flex-col gap-5 relative z-10">
          <p className="text-[10px] font-body text-[var(--text-secondary)] opacity-60 leading-relaxed text-center italic px-4">
-           "Proof of settlement history is the only portable trust in a decentralized workforce."
+           &ldquo;Proof of settlement history is the only portable trust in a decentralized workforce.&rdquo;
          </p>
          <button 
            onClick={() => { setIsMinting(true); setTimeout(() => setIsMinting(false), 2000); }}

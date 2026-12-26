@@ -6,3 +6,6 @@ dist/
 .DS_Store
 coverage/
 .turbo/
+contracts/artifacts/
+contracts/cache/
+contracts/typechain-types/

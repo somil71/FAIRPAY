@@ -1,10 +1,11 @@
 "use client";
 import React, { useState, useEffect, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
-import { useAccount } from "wagmi";
+import { useAccount, useChainId } from "wagmi";
 import { parseEther } from "viem";
 import { isValidAddress, safeChecksum } from "@/lib/contractHelpers";
 import { CONTRACT_TEMPLATES } from "@/lib/contractHelpers";
+import { PAYMENT_TOKENS } from "@/config/constants";
 import { useAppStore } from "@/store/appStore";
 import AmountDisplay from "@/components/shared/AmountDisplay";
 import AddressDisplay from "@/components/shared/AddressDisplay";
@@ -21,11 +22,14 @@ function CreateContractForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { address, isConnected } = useAccount();
+  const chainId = useChainId();
   const { createContract, txPending, demoFormState, isDemoMode } = useAppStore();
   const templateId = searchParams.get("template");
 
   const [title, setTitle] = useState("");
   const [freelancer, setFreelancer] = useState("");
+  const [paymentCurrency, setPaymentCurrency] = useState<"USDC" | "ETH">("USDC");
+  const availableTokens = PAYMENT_TOKENS[chainId] || PAYMENT_TOKENS[8453];
   const [milestones, setMilestones] = useState<MilestoneInput[]>([
     { title: "", description: "", amount: "", paymentBps: 10000, verificationMethod: 0 }
   ]);
@@ -160,6 +164,25 @@ function CreateContractForm() {
                 </div>
               )}
             </div>
+            <div className="flex flex-col gap-3">
+              <label className="text-[11px] font-mono font-bold text-[var(--text-muted)] uppercase tracking-widest pl-1">Settlement Currency</label>
+              <div className="grid grid-cols-2 gap-4">
+                {availableTokens.map((t) => (
+                  <button
+                    key={t.symbol}
+                    type="button"
+                    onClick={() => setPaymentCurrency(t.symbol as "USDC" | "ETH")}
+                    className={`p-4 rounded-sm border text-left font-mono text-sm font-bold transition-all ${
+                      paymentCurrency === t.symbol
+                        ? "border-[var(--warning)] bg-[var(--warning)]/10 text-white"
+                        : "border-[var(--border)] bg-[var(--bg-input)] text-[var(--text-muted)] hover:border-[var(--border-light)]"
+                    }`}
+                  >
+                    {t.symbol} {t.symbol === "USDC" ? "(Stablecoin)" : "(Native)"}
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
 
@@ -208,7 +231,7 @@ function CreateContractForm() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   <div className="flex flex-col gap-3">
-                    <label className="text-[10px] font-mono font-bold text-[var(--text-muted)] uppercase tracking-widest pl-1">Amount (ETH)</label>
+                    <label className="text-[10px] font-mono font-bold text-[var(--text-muted)] uppercase tracking-widest pl-1">Amount ({paymentCurrency})</label>
                     <div className="relative">
                       <input
                         value={m.amount}
@@ -221,7 +244,7 @@ function CreateContractForm() {
                         type="number"
                         className="bg-[var(--bg-input)] border border-[var(--border)] p-4 rounded-sm text-base font-mono focus:border-[var(--warning)] outline-none w-full pr-12"
                       />
-                      <span className="absolute right-5 top-1/2 -translate-y-1/2 font-mono text-[var(--warning)] font-bold">Ξ</span>
+                      <span className="absolute right-5 top-1/2 -translate-y-1/2 font-mono text-[var(--warning)] font-bold">{paymentCurrency === "USDC" ? "$" : "Ξ"}</span>
                     </div>
                   </div>
                   <div className="flex flex-col gap-3">
@@ -337,7 +360,7 @@ function CreateContractForm() {
             <span className="text-[11px] font-mono font-bold text-[var(--danger)] uppercase tracking-[0.4em]">Security Warning</span>
           </div>
           <p className="text-sm font-body text-[var(--text-secondary)] opacity-80 leading-relaxed italic">
-            "Once deployed, the escrow parameters cannot be modified. Ensure the freelancer's identity is verified."
+            &ldquo;Once deployed, the escrow parameters cannot be modified. Ensure the freelancer&apos;s identity is verified.&rdquo;
           </p>
         </div>
       </aside>

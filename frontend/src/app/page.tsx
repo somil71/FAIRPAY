@@ -203,7 +203,7 @@ export default function LandingPage() {
              <span className="text-2xl font-bold text-[var(--text-primary)] tracking-tighter uppercase">FAIRPAY</span>
            </div>
            <p className="text-sm max-w-xs opacity-70 leading-relaxed italic">
-             "The institutional standard for verifiable professional trust on the Ethereum network."
+             &ldquo;The institutional standard for verifiable professional trust on the Ethereum network.&rdquo;
            </p>
         </div>
         

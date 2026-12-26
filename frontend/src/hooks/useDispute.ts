@@ -1,17 +1,17 @@
 import { useState } from "react";
-import { useWriteContract } from "wagmi";
 import { addresses } from "../config/constants";
 import ABI from "../config/abis";
 import { parseEther } from "viem";
+import { useGaslessWrite } from "./useGaslessWrite";
 
 export function useDispute() {
-  const { writeContractAsync } = useWriteContract();
+  const { writeAsync, isGasSponsored } = useGaslessWrite();
   const [loading, setLoading] = useState(false);
 
   const raiseDispute = async (contractId: number, index: number, bps: number) => {
     setLoading(true);
     try {
-      return await writeContractAsync({
+      return await writeAsync({
         address: addresses.FairPayEscrow as `0x${string}`,
         abi: ABI.FairPayEscrow,
         functionName: "raiseDispute",
@@ -24,7 +24,7 @@ export function useDispute() {
   const acknowledge = async (contractId: number, index: number) => {
     setLoading(true);
     try {
-      return await writeContractAsync({
+      return await writeAsync({
         address: addresses.FairPayEscrow as `0x${string}`,
         abi: ABI.FairPayEscrow,
         functionName: "acknowledgeRuling",
@@ -33,5 +33,5 @@ export function useDispute() {
     } finally { setLoading(false); }
   };
 
-  return { raiseDispute, acknowledge, loading };
+  return { raiseDispute, acknowledge, loading, isGasSponsored };
 }

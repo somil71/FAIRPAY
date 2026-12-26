@@ -19,7 +19,11 @@ import ipfsRouter from "./routes/ipfs";
 import priceRouter from "./routes/price";
 import { authMiddleware } from "./middleware/auth";
 import { rateLimiter } from "./middleware/rateLimiter";
-// import "./workers/index";
+import { startEventIndexer } from "./services/eventIndexer";
+
+if (process.env.ENABLE_WORKERS === "true") {
+  require("./workers/index");
+}
 
 const app = express();
 const port = process.env.PORT || 4000;
@@ -52,4 +56,7 @@ app.use("/api/webhooks/github", githubWebhookRouter);
 app.use("/api/ipfs", ipfsRouter);
 app.listen(port, () => {
   console.log(`Backend listening on port ${port}`);
+  if (process.env.ENABLE_INDEXER === "true") {
+    startEventIndexer().catch((err) => console.error("[EventIndexer] Failed to start:", err));
+  }
 });

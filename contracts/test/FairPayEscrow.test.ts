@@ -23,6 +23,7 @@ describe("FairPayEscrow", function () {
     escrow = await Escrow.deploy(await repNFT.getAddress(), await arbPool.getAddress());
 
     await repNFT.grantRole(await repNFT.MINTER_ROLE(), await escrow.getAddress());
+    await arbPool.grantRole(await arbPool.ESCROW_ROLE(), await escrow.getAddress());
     await escrow.grantRole(await escrow.VERIFIER_ROLE(), verifier.address);
     
     await repNFT.grantRole(await repNFT.MINTER_ROLE(), owner.address);
@@ -36,16 +37,26 @@ describe("FairPayEscrow", function () {
     await arbPool.connect(arbitrator).register(0, ["Development"]);
   });
 
+  const emptyResolution = {
+    freelancerBps: 0,
+    arbitratorSigned: false,
+    clientAcknowledged: false,
+    freelancerAcknowledged: false,
+    signatureDeadline: 0
+  };
+
   const milestones = [
     {
       title: "M1", description: "First part", paymentBps: 5000, deadline: 0,
       status: 0, verificationMethod: 0, expectedHash: ethers.ZeroHash,
-      submittedHash: ethers.ZeroHash, submittedAt: 0, disputedBps: 0, arbitrator: ethers.ZeroAddress
+      submittedHash: ethers.ZeroHash, submittedAt: 0, disputedBps: 0, arbitrator: ethers.ZeroAddress,
+      resolution: emptyResolution
     },
     {
       title: "M2", description: "Second part", paymentBps: 5000, deadline: 0,
       status: 0, verificationMethod: 0, expectedHash: ethers.ZeroHash,
-      submittedHash: ethers.ZeroHash, submittedAt: 0, disputedBps: 0, arbitrator: ethers.ZeroAddress
+      submittedHash: ethers.ZeroHash, submittedAt: 0, disputedBps: 0, arbitrator: ethers.ZeroAddress,
+      resolution: emptyResolution
     }
   ];
 
@@ -64,7 +75,7 @@ describe("FairPayEscrow", function () {
   });
 
   it("Should fail creation if BPS don't match 10000", async function () {
-    const invalidMilestones = [ ...milestones ];
+    const invalidMilestones = milestones.map((m) => ({ ...m }));
     invalidMilestones[1].paymentBps = 4000;
     await expect(
       escrow.connect(client).createContract(
@@ -129,6 +140,8 @@ describe("FairPayEscrow", function () {
     expect(m.arbitrator).to.equal(arbitrator.address);
     
     await escrow.connect(arbitrator).resolveDispute(0, 0, 6000);
+    await escrow.connect(client).acknowledgeRuling(0, 0);
+    await escrow.connect(freelancer).acknowledgeRuling(0, 0);
     
     m = await escrow.getMilestone(0, 0);
     expect(m.status).to.equal(4); 
@@ -143,12 +156,30 @@ describe("FairPayEscrow", function () {
     
     await escrow.connect(freelancer).submitMilestone(0, 0, ethers.id("D"));
     await expect(escrow.connect(client).raiseDispute(0, 0, 4000, { value: ethers.parseEther("0.1") }))
-      .to.changeEtherBalances([escrow, freelancer], [ethers.parseEther("-0.3"), ethers.parseEther("0.3")]);
+      .to.changeEtherBalances([escrow, freelancer], [ethers.parseEther("-0.2"), ethers.parseEther("0.3")]);
       
     let m = await escrow.getMilestone(0, 0);
     expect(m.status).to.equal(3); 
     
-    await expect(escrow.connect(arbitrator).resolveDispute(0, 0, 5000))
-      .to.changeEtherBalances([escrow, freelancer, client], [ethers.parseEther("-0.3"), ethers.parseEther("0.1"), ethers.parseEther("0.2")]);
+    await escrow.connect(arbitrator).resolveDispute(0, 0, 5000);
+    await escrow.connect(client).acknowledgeRuling(0, 0);
+    await expect(escrow.connect(freelancer).acknowledgeRuling(0, 0))
+      .to.changeEtherBalances(
+        [escrow, freelancer, client, arbitrator],
+        [ethers.parseEther("-0.3"), ethers.parseEther("0.15"), ethers.parseEther("0.1"), ethers.parseEther("0.05")]
+      );
+  });
+
+  it("Should reject resolveDispute with BPS > 10000", async function() {
+    await escrow.connect(client).createContract(
+      freelancer.address, ethers.ZeroAddress, ethers.parseEther("1"),
+      "repo", "ipfs", ethers.parseEther("0.1"), milestones,
+      { value: ethers.parseEther("1") }
+    );
+    await escrow.connect(freelancer).submitMilestone(0, 0, ethers.id("D"));
+    await escrow.connect(client).raiseDispute(0, 0, 10000, { value: ethers.parseEther("0.1") });
+    await expect(
+      escrow.connect(arbitrator).resolveDispute(0, 0, 10001)
+    ).to.be.revertedWithCustomError(escrow, "InvalidBpsTotal");
   });
 });

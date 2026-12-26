@@ -75,7 +75,10 @@ contract FairPayEscrow is IFairPayEscrow, ReentrancyGuard, Pausable, AccessContr
         if (paymentToken == address(0)) {
             if (msg.value != totalAmount) revert TransferFailed();
         } else {
+            uint256 balanceBefore = IERC20(paymentToken).balanceOf(address(this));
             IERC20(paymentToken).safeTransferFrom(msg.sender, address(this), totalAmount);
+            uint256 balanceAfter = IERC20(paymentToken).balanceOf(address(this));
+            if (balanceAfter - balanceBefore != totalAmount) revert TransferFailed();
         }
 
         uint256 contractId = _nextContractId++;
@@ -184,6 +187,7 @@ contract FairPayEscrow is IFairPayEscrow, ReentrancyGuard, Pausable, AccessContr
     }
 
     function resolveDispute(uint256 contractId, uint256 milestoneIndex, uint256 freelancerBps) external override nonReentrant {
+        if (freelancerBps > 10000) revert InvalidBpsTotal(freelancerBps);
         EscrowContract storage ec = contracts[contractId];
         Milestone storage m = ec.milestones[milestoneIndex];
         if (msg.sender != m.arbitrator) revert NotAuthorized(msg.sender, m.arbitrator);
@@ -235,7 +239,17 @@ contract FairPayEscrow is IFairPayEscrow, ReentrancyGuard, Pausable, AccessContr
             _transfer(ec.paymentToken, ec.client, clientShare);
         }
         
-        _transfer(address(0), ec.client, ec.disputeBond);
+        if (ec.disputeBond > 0) {
+            uint256 arbitratorFee = ec.disputeBond / 2;
+            uint256 bondRemainder = ec.disputeBond - arbitratorFee;
+            if (arbitratorFee > 0 && m.arbitrator != address(0)) {
+                _transfer(address(0), m.arbitrator, arbitratorFee);
+            }
+            if (bondRemainder > 0) {
+                address bondRecipient = m.resolution.freelancerBps >= 5000 ? ec.freelancer : ec.client;
+                _transfer(address(0), bondRecipient, bondRemainder);
+            }
+        }
 
         m.status = MilestoneStatus.Released;
         _checkCompletion(contractId);

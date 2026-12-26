@@ -52,6 +52,35 @@ export default function ContractDetail() {
   const isClient = address?.toLowerCase() === contract.client.address.toLowerCase();
   const isFreelancer = address?.toLowerCase() === contract.freelancer.address.toLowerCase();
 
+  const handleDownloadReceipt = () => {
+    const receipt = {
+      protocol: "FairPay v1.0",
+      exportedAt: new Date().toISOString(),
+      contractId,
+      title: contract.title,
+      status: contract.status,
+      client: contract.client.address,
+      freelancer: contract.freelancer.address,
+      totalAmountWei: contract.totalAmount.toString(),
+      releasedAmountWei: releasedAmount.toString(),
+      completionPercent,
+      milestones: contract.milestones.map((m) => ({
+        index: m.index,
+        name: m.name,
+        status: m.status,
+        amountWei: m.amount.toString(),
+        txHash: m.txHash || null,
+      })),
+    };
+    const blob = new Blob([JSON.stringify(receipt, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `fairpay-receipt-${contractId}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
   return (
     <div className="flex flex-col gap-16 animate-in fade-in duration-700 max-w-7xl mx-auto contract-view">
       {/* Header Section */}
@@ -79,6 +108,13 @@ export default function ContractDetail() {
           </div>
           <div className="flex gap-6 items-center px-2">
              <span className="text-[11px] font-mono text-[var(--text-muted)] font-bold uppercase tracking-widest">Progress: {completionPercent}%</span>
+             <button
+               type="button"
+               onClick={handleDownloadReceipt}
+               className="text-[10px] font-mono font-bold text-[var(--primary-light)] hover:text-white transition-colors underline decoration-2 underline-offset-8"
+             >
+               Export Receipt
+             </button>
              <Link href={`/arbitrate?contractId=${contractId}`} className="text-[10px] font-mono font-bold text-[var(--danger)] hover:text-red-400 transition-colors underline decoration-2 underline-offset-8 decoration-red-900/30">Raise Dispute</Link>
           </div>
         </div>
@@ -266,7 +302,7 @@ export default function ContractDetail() {
                  Security Audit
               </span>
               <p className="text-sm font-body text-[var(--text-secondary)] opacity-80 leading-relaxed italic">
-                "This protocol execution is final. Funds are secured via 3-of-3 multi-signature arbitration nodes. Audit status: VERIFIED."
+                &ldquo;This protocol execution is final. Funds are secured via 3-of-3 multi-signature arbitration nodes. Audit status: VERIFIED.&rdquo;
               </p>
            </div>
         </aside>

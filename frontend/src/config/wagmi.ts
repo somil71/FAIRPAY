@@ -1,25 +1,38 @@
 import { createConfig, http } from 'wagmi';
-import { sepolia } from 'wagmi/chains';
-import { injected, walletConnect, metaMask } from 'wagmi/connectors';
+import { base, baseSepolia, arbitrum, sepolia } from 'wagmi/chains';
+import { coinbaseWallet, injected, walletConnect, metaMask } from 'wagmi/connectors';
+
+const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
+const projectId = process.env.NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID || '00000000000000000000000000000000';
 
 export const config = createConfig({
-  chains: [sepolia],
+  chains: [base, baseSepolia, arbitrum, sepolia],
   connectors: [
+    coinbaseWallet({
+      appName: 'FairPay',
+      appLogoUrl: `${appUrl}/favicon.ico`,
+      preference: 'smartWalletOnly',
+    }),
     injected(),
     metaMask(),
     walletConnect({
-      projectId: process.env.NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID!,
+      projectId,
       metadata: {
         name:        'FairPay',
-        description: 'Decentralized freelance escrow on Ethereum',
-        url:         'http://localhost:3000',
-        icons:       ['http://localhost:3000/favicon.ico'],
+        description: 'Decentralized freelance escrow protocol',
+        url:         appUrl,
+        icons:       [`${appUrl}/favicon.ico`],
       },
     }),
   ],
   transports: {
-    [sepolia.id]: http(process.env.NEXT_PUBLIC_RPC_URL),
+    [base.id]:        http(process.env.NEXT_PUBLIC_BASE_RPC_URL),
+    [baseSepolia.id]: http(process.env.NEXT_PUBLIC_BASE_SEPOLIA_RPC_URL),
+    [arbitrum.id]:    http(process.env.NEXT_PUBLIC_ARBITRUM_RPC_URL),
+    [sepolia.id]:     http(process.env.NEXT_PUBLIC_RPC_URL),
   },
 });
 
-export const SEPOLIA_CHAIN_ID = 11155111;
+export const SEPOLIA_CHAIN_ID = sepolia.id;
+export const DEFAULT_CHAIN_ID = Number(process.env.NEXT_PUBLIC_DEFAULT_CHAIN_ID || base.id);
+export const PAYMASTER_URL = process.env.NEXT_PUBLIC_PAYMASTER_URL || '';

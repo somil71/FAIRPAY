@@ -1,16 +1,16 @@
 import { useState } from "react";
-import { useWriteContract } from "wagmi";
 import { addresses } from "../config/constants";
 import ABI from "../config/abis";
+import { useGaslessWrite } from "./useGaslessWrite";
 
 export function useMilestone() {
-  const { writeContractAsync } = useWriteContract();
+  const { writeAsync, isGasSponsored } = useGaslessWrite();
   const [loading, setLoading] = useState(false);
 
   const submitMilestone = async (contractId: string, index: number, hash: string, verificationMethod: string = 'MultiSig') => {
     setLoading(true);
     try {
-      const tx = await writeContractAsync({
+      const tx = await writeAsync({
         address: addresses.FairPayEscrow as `0x${string}`,
         abi: ABI.FairPayEscrow,
         functionName: "submitMilestone",
@@ -35,7 +35,7 @@ export function useMilestone() {
   const approveMilestone = async (contractId: number, index: number) => {
     setLoading(true);
     try {
-      return await writeContractAsync({
+      return await writeAsync({
         address: addresses.FairPayEscrow as `0x${string}`,
         abi: ABI.FairPayEscrow,
         functionName: "approveAndRelease",
@@ -44,5 +44,5 @@ export function useMilestone() {
     } finally { setLoading(false); }
   };
 
-  return { submitMilestone, approveMilestone, loading };
+  return { submitMilestone, approveMilestone, loading, isGasSponsored };
 }

@@ -72,7 +72,7 @@ export default function VerificationSuite({ onVerify }: { onVerify: (hash: strin
             <span className="text-[8px] font-mono text-[var(--text-muted)] uppercase tracking-widest">PROTOCOL_HINT</span>
          </div>
          <p className="text-[9px] font-body text-[var(--text-secondary)] opacity-60 leading-relaxed">
-           Verification occurs via the protocol's decentralized oracle network. {method === 'github' ? 'Ensure your commit is pushed to the main branch.' : 'Ensure the CID is globally resolvable on the IPFS network.'}
+           Verification occurs via the protocol&apos;s decentralized oracle network. {method === 'github' ? 'Ensure your commit is pushed to the main branch.' : 'Ensure the CID is globally resolvable on the IPFS network.'}
          </p>
       </div>
     </div>

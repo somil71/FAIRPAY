@@ -10,11 +10,14 @@ const upload  = multer({
   limits:  { fileSize: 50 * 1024 * 1024 }, // 50MB max
 });
 
-const PINATA_JWT     = process.env.PINATA_JWT!;
-const PINATA_GATEWAY = process.env.PINATA_GATEWAY!;
+const PINATA_JWT     = process.env.PINATA_JWT || '';
+const PINATA_GATEWAY = process.env.PINATA_GATEWAY || 'gateway.pinata.cloud';
 
 // POST /api/ipfs/upload — upload file, get real CID back
 router.post('/upload', upload.single('file'), async (req, res) => {
+  if (!PINATA_JWT) {
+    return res.status(503).json({ error: 'IPFS pinning service is not configured (PINATA_JWT missing)' });
+  }
   if (!req.file) {
     return res.status(400).json({ error: 'No file provided' });
   }
