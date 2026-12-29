@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     default: 'FairPay — Milestone Escrow & Settlement',
     template: '%s | FairPay',
   },
-  description: 'Milestone-based escrow with partial disputes, automatic 48h release, and concurrent verification—zero gas prompts for users.',
+  description: 'Milestone-based escrow with partial disputes, automatic 48h release, and zero-gas Passkey signing.',
   icons: {
     icon: '/icon.svg',
   },
@@ -41,8 +41,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`dark scroll-smooth ${inter.variable} ${ibmMono.variable} ${playfair.variable}`}>
-      <body className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)] antialiased overflow-x-hidden selection:bg-[var(--primary-dark)] selection:text-[var(--text-primary)]">
+    <html lang="en" className={`scroll-smooth ${inter.variable} ${ibmMono.variable} ${playfair.variable}`}>
+      <body className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)] antialiased overflow-x-hidden selection:bg-[var(--primary-soft)] selection:text-[var(--primary-dark)]">
         <Providers>
           <WalletInitializer />
           <MainLayout>

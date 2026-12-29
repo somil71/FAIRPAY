@@ -9,6 +9,7 @@ import { useAccount } from "wagmi";
 import { Badge } from "@/components/ui/Badge";
 import { formatEther } from "viem";
 import { IPFSUpload } from "@/components/shared/IPFSUpload";
+import { MoneyRail } from "@/components/shared/MoneyRail";
 
 export default function ContractDetail() {
   const params = useParams();
@@ -119,6 +120,13 @@ export default function ContractDetail() {
           </div>
         </div>
       </header>
+
+      <MoneyRail
+        totalUsd={Math.max(1, Math.round(Number(formatEther(contract.totalAmount)) * 2000))}
+        releasedUsd={Math.round(Number(formatEther(releasedAmount)) * 2000)}
+        lockedUsd={Math.max(0, Math.round(Number(formatEther(contract.totalAmount - releasedAmount)) * 2000))}
+        label={`Money Rail · Contract #${contractId}`}
+      />
 
       {/* Progress Visualizer */}
       <div className="flex flex-col gap-6 p-8 bg-gradient-to-r from-[var(--bg-secondary)] to-transparent rounded-2xl border border-[var(--border)]">

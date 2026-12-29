@@ -1,5 +1,7 @@
 "use client";
 import React, { useState } from "react";
+import { MoneyRail } from "@/components/shared/MoneyRail";
+import { StatusBadge } from "@/components/shared/StatusBadge";
 
 interface SandboxEscrow {
   id: string;
@@ -126,14 +128,42 @@ export default function SandboxCheckoutPage() {
       </section>
 
       {escrow && (
-        <section className="card flex flex-col gap-6">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <span className="font-mono text-xs text-[var(--text-muted)]">{escrow.id}</span>
-              <h2 className="text-2xl font-bold">{escrow.title}</h2>
+        <div className="flex flex-col gap-6">
+          <MoneyRail
+            totalUsd={escrow.totalUsd}
+            releasedUsd={escrow.releasedUsd}
+            lockedUsd={escrow.lockedUsd}
+            disputedUsd={escrow.status === "PARTIAL_DISPUTE" ? escrow.lockedUsd : 0}
+            label={`Money Rail · ${escrow.id}`}
+          />
+          <section className="card flex flex-col gap-6">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <span className="font-mono text-xs text-[var(--text-muted)]">{escrow.id}</span>
+                <h2 className="text-2xl font-bold">{escrow.title}</h2>
+              </div>
+              <StatusBadge
+                kind={
+                  escrow.status === "RELEASED"
+                    ? "released"
+                    : escrow.status === "PARTIAL_DISPUTE"
+                    ? "disputed"
+                    : escrow.status === "SUBMITTED"
+                    ? "held"
+                    : "locked"
+                }
+                label={escrow.status}
+              />
             </div>
-            <span className="badge badge--active">{escrow.status}</span>
-          </div>
+
+            <div className="text-xs font-mono text-[var(--text-secondary)]">
+              Updated:{" "}
+              {new Intl.DateTimeFormat("en-US", {
+                dateStyle: "medium",
+                timeStyle: "short",
+                timeZoneName: "short",
+              }).format(new Date(escrow.updatedAt))}
+            </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 font-mono">
             <div className="p-4 rounded-lg bg-[var(--bg-primary)] border border-[var(--border)]">
@@ -166,6 +196,7 @@ export default function SandboxCheckoutPage() {
             </button>
           </div>
         </section>
+        </div>
       )}
     </div>
   );

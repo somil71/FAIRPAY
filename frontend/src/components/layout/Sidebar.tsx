@@ -10,19 +10,23 @@ interface NavItem {
   label: string;
   href: string;
   section?: string;
-  accent?: boolean;
 }
 
 const NAVIGATION: NavItem[] = [
   { label: "Home", href: "/", section: "Platform" },
-  { label: "Live Sandbox", href: "/sandbox", accent: true },
+  { label: "Live Sandbox", href: "/sandbox" },
+  { label: "Onboarding", href: "/onboarding" },
   { label: "How It Works", href: "/how-it-works" },
-  { label: "Job Board", href: "/jobs" },
-  { label: "Arbitration", href: "/arbitrate" },
+  { label: "Pricing", href: "/pricing" },
+  { label: "Security", href: "/security" },
   { label: "Dashboard", href: "/dashboard", section: "Workspace" },
-  { label: "My Contracts", href: "/contracts" },
+  { label: "Contracts", href: "/contracts" },
   { label: "New Contract", href: "/create" },
+  { label: "Jobs & Arbitration", href: "/jobs" },
+  { label: "Dispute Queue", href: "/arbitrate" },
+  { label: "Profile", href: "/profile", section: "Account" },
   { label: "Settings", href: "/settings" },
+  { label: "Help & Status", href: "/help" },
 ];
 
 export default function Sidebar() {
@@ -34,30 +38,30 @@ export default function Sidebar() {
   useEffect(() => setMounted(true), []);
 
   return (
-    <aside className="fixed left-0 top-0 h-screen w-[260px] bg-[var(--bg-secondary)] border-r border-[var(--border)] flex flex-col z-50">
+    <aside className="fixed left-0 top-0 h-screen w-[260px] bg-[#142C35] text-white border-r border-[#9EC2CF]/20 flex flex-col z-50">
       {/* Brand */}
-      <div className="px-5 py-5 border-b border-[var(--border)] flex items-center justify-between gap-3">
-        <Link href="/" className="flex items-center gap-3 group">
-          <div className="w-9 h-9 bg-[var(--primary-dark)] border border-[var(--primary)] rounded-lg flex items-center justify-center text-[var(--accent)] font-display font-bold text-lg">
+      <div className="px-5 py-4 border-b border-[#9EC2CF]/20 flex items-center justify-between gap-3">
+        <Link href="/" className="flex items-center gap-3 text-white">
+          <div className="w-9 h-9 bg-[#34748A] border border-[#9EC2CF]/40 rounded-lg flex items-center justify-center text-white font-display font-bold text-lg">
             FP
           </div>
           <div className="flex flex-col">
-            <span className="font-display text-lg font-bold tracking-tight text-[var(--text-primary)]">
+            <span className="font-display text-lg font-bold tracking-tight text-white">
               FairPay
             </span>
-            <span className="text-[11px] font-mono text-[var(--text-muted)]">
+            <span className="text-[11px] font-mono text-[#9EC2CF]">
               Milestone Escrow
             </span>
           </div>
         </Link>
         {mounted && (
           <span
-            className="flex items-center gap-1.5 text-[11px] font-mono text-[var(--text-muted)]"
-            title={backendOnline ? "API connected" : "Using local preview data"}
+            className="flex items-center gap-1.5 text-[11px] font-mono text-[#9EC2CF]"
+            title={backendOnline ? "API connected" : "Local sandbox mode"}
           >
             <span
               className={`w-2 h-2 rounded-full ${
-                backendOnline ? "bg-[var(--primary-light)]" : "bg-[var(--warning)]"
+                backendOnline ? "bg-[#1B7F4B]" : "bg-[#F2EC5C]"
               }`}
             />
             {backendOnline ? "Live" : "Local"}
@@ -66,53 +70,51 @@ export default function Sidebar() {
       </div>
 
       {/* Identity */}
-      <div className="px-5 py-4 border-b border-[var(--border)]">
+      <div className="px-5 py-3.5 border-b border-[#9EC2CF]/20">
         {!mounted ? (
-          <div className="h-9 rounded-lg bg-[var(--bg-elevated)] animate-pulse" />
+          <div className="h-9 rounded-lg bg-white/10 animate-pulse" />
         ) : isConnected && address ? (
           <div className="flex flex-col gap-2">
-            <span className="text-[11px] font-mono font-medium uppercase tracking-wider text-[var(--text-muted)]">
-              Connected Account
+            <span className="text-[11px] font-mono font-medium uppercase tracking-wider text-[#9EC2CF]">
+              Signed In
             </span>
             <WalletButton />
           </div>
         ) : (
           <div className="flex flex-col gap-2">
-            <span className="text-[11px] font-mono font-medium uppercase tracking-wider text-[var(--text-muted)]">
-              Sign In (Zero Gas)
-            </span>
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] font-mono font-medium uppercase tracking-wider text-[#9EC2CF]">
+                Account
+              </span>
+              <Link href="/login" className="text-[11px] font-mono text-[#9EC2CF] underline">
+                Login Help
+              </Link>
+            </div>
             <WalletButton />
           </div>
         )}
       </div>
 
       {/* Navigation */}
-      <nav className="flex-1 py-4 px-3 space-y-1 overflow-y-auto">
+      <nav className="flex-1 py-3 px-3 space-y-0.5 overflow-y-auto">
         {NAVIGATION.map((item) => {
           const isActive = pathname === item.href;
           return (
             <React.Fragment key={item.href}>
               {item.section && (
-                <div className="px-3 pt-3 pb-1 text-[11px] font-mono font-medium uppercase tracking-wider text-[var(--text-muted)]">
+                <div className="px-3 pt-2.5 pb-1 text-[10px] font-mono font-semibold uppercase tracking-wider text-[#9EC2CF]/80">
                   {item.section}
                 </div>
               )}
               <Link
                 href={item.href}
-                className={`flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+                className={`flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
                   isActive
-                    ? "bg-[var(--primary-dark)] text-[var(--text-primary)] border-l-2 border-[var(--accent)]"
-                    : item.accent
-                    ? "text-[var(--accent)] hover:bg-[var(--bg-elevated)]"
-                    : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
+                    ? "bg-[#34748A] text-white border border-[#9EC2CF]/50"
+                    : "text-[#E6ECEF]/85 hover:text-white hover:bg-white/10"
                 }`}
               >
                 <span>{item.label}</span>
-                {item.accent && (
-                  <span className="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-[var(--accent)]/15 text-[var(--accent)]">
-                    Beta
-                  </span>
-                )}
               </Link>
             </React.Fragment>
           );
