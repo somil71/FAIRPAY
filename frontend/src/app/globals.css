@@ -1,84 +1,88 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=IBM+Plex+Mono:wght@300;400;500&family=Lora:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  /* --- PALETTE: SECUREGLOW DARK — TRUST & SECURITY --- */
-  
-  /* Backgrounds (Dark Base) */
-  --bg-primary:   #0B0F19;     /* main background */
-  --bg-secondary: #111827;     /* cards / sections */
-  --bg-elevated:  #1F2937;     /* modals / popups / raised surfaces */
-  --bg-input:     #1a1d2e;     /* input fields */
+  /* --- GOLDEN-ANGLE PALETTE: DEEP PETROL (H=195°, S=62%, B=54%) + COOL CHARCOAL --- */
 
-  /* Primary (Trust Blue) */
-  --primary:       #3B82F6;
-  --primary-light: #60A5FA;
-  --primary-dark:  #2563EB;
-  --primary-glow:  rgba(59, 130, 246, 0.15);
+  /* Single Cool Charcoal Grey Family (Rule 4) */
+  --bg-primary:   #0E1215;
+  --bg-secondary: #151B1F;
+  --bg-elevated:  #1E262B;
+  --bg-input:     #151B1F;
 
-  /* Accent (Security Green) */
-  --accent:       #22C55E;
-  --accent-light: #4ADE80;
-  --accent-dark:  #16A34A;
-  --accent-glow:  rgba(34, 197, 94, 0.15);
+  /* Main (Deep Petrol H=195, S=62, B=54) */
+  --primary:       #34748A;
+  --primary-light: #9EC2CF; /* Light: S cut 61.8%, B=81 */
+  --primary-dark:  #142C35; /* Dark: B * 0.382 */
+  --primary-glow:  rgba(52, 116, 138, 0.16);
 
-  /* Status Colors */
-  --success: #22C55E;
-  --warning: #F59E0B;
-  --danger:  #EF4444;
-  --info:    #0EA5E9;
+  /* Accent (Golden-Angle H=57.5°, S=62%, B=95%) — clickable elements only */
+  --accent:       #F2EC5C;
+  --accent-light: #F7F38B;
+  --accent-dark:  #C9C236;
+  --accent-glow:  rgba(242, 236, 92, 0.16);
 
-  /* Text Colors */
-  --text-primary:   #E5E7EB;   /* neutral white */
-  --text-secondary: #9CA3AF;   /* soft grey */
-  --text-muted:     #6B7280;   /* dark grey */
-  --text-inverse:   #0B0F19;
+  /* Semantic Status Colors */
+  --success: #34748A;
+  --warning: #D99B38;
+  --danger:  #D65D5D;
+  --info:    #9EC2CF;
+
+  /* Text Colors (Cool Charcoal family, strong contrast) */
+  --text-primary:   #E6ECEF;
+  --text-secondary: #9BA6AD;
+  --text-muted:     #6B7880;
+  --text-inverse:   #0E1215;
 
   /* Borders & Dividers */
-  --border:       #1F2937;
-  --border-light: #374151;
+  --border:       #1E262B;
+  --border-light: #2D3840;
 
-  /* Gradients (Modern Feel) */
-  --gradient-primary: linear-gradient(135deg, #3B82F6, #22C55E);
-  --gradient-soft:    linear-gradient(135deg, #1E3A8A, #065F46);
+  /* Soft Gradients (Rule 6: subtle, no harsh jumps) */
+  --gradient-primary: linear-gradient(135deg, #142C35 0%, #34748A 100%);
+  --gradient-soft:    linear-gradient(135deg, #151B1F 0%, #142C35 100%);
 
-  /* Legacy Mapping (To avoid breaking existing components immediately) */
-  --copper:        #3B82F6;   /* Mapped to Trust Blue */
-  --copper-bright: #60A5FA;
-  --copper-dim:    #1E3A8A;
-  --copper-glow:   rgba(59, 130, 246, 0.12);
-  --acid:          #22C55E;   /* Mapped to Security Green */
-  --acid-dim:      rgba(34, 197, 94, 0.12);
-  --void:          #0B0F19;
-  --bg-deep:       #0B0F19;
-  --bg-base:       #111827;
-  --bg-raised:     #1F2937;
-  --bg-surface:    #111827;
-  --border-subtle: #1F2937;
-  --border-default: #374151;
-  --emerald:       #22C55E;
-  --emerald-dim:   rgba(34, 197, 94, 0.12);
-  --crimson:       #EF4444;
-  --crimson-dim:   rgba(239, 68, 68, 0.12);
+  /* Legacy Variable Mapping */
+  --copper:        #34748A;
+  --copper-bright: #9EC2CF;
+  --copper-dim:    #142C35;
+  --copper-glow:   rgba(52, 116, 138, 0.14);
+  --acid:          #F2EC5C;
+  --acid-dim:      rgba(242, 236, 92, 0.12);
+  --void:          #0E1215;
+  --bg-deep:       #0E1215;
+  --bg-base:       #151B1F;
+  --bg-raised:     #1E262B;
+  --bg-surface:    #151B1F;
+  --border-subtle: #1E262B;
+  --border-default: #2D3840;
+  --emerald:       #34748A;
+  --emerald-dim:   rgba(52, 116, 138, 0.14);
+  --crimson:       #D65D5D;
+  --crimson-dim:   rgba(214, 93, 93, 0.14);
 
-  /* Fonts */
-  --font-display: 'Inter', 'Playfair Display', sans-serif; /* Modern feel prioritize Inter */
-  --font-mono:    'IBM Plex Mono', monospace;
-  --font-body:    'Inter', sans-serif;
+  /* Fonts (loaded via next/font in layout.tsx to prevent layout shift) */
+  --font-display: var(--font-inter), var(--font-playfair), sans-serif;
+  --font-mono:    var(--font-ibm-mono), monospace;
+  --font-body:    var(--font-inter), sans-serif;
 
-  /* Glows */
-  --glow-primary: 0 0 30px rgba(59, 130, 246, 0.18), 0 0 80px rgba(59, 130, 246, 0.08);
-  --glow-accent:  0 0 30px rgba(34, 197, 94, 0.18), 0 0 80px rgba(34, 197, 94, 0.08);
+  /* Tinted Shadows (Rule 16: match surface behind instead of flat black) */
+  --glow-primary: 0 10px 28px rgba(20, 44, 53, 0.45), 0 0 0 1px rgba(52, 116, 138, 0.18);
+  --glow-accent:  0 10px 24px rgba(52, 116, 138, 0.25);
 }
 
 @layer base {
+  html, body {
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+
   body {
     background-color: var(--bg-primary);
     color: var(--text-primary);
     font-family: var(--font-body);
+    line-height: 1.6;
     font-variant-numeric: tabular-nums;
   }
 
@@ -87,19 +91,41 @@
     color: var(--text-primary);
     font-weight: 700;
   }
+
+  /* Rule 11: Never remove keyboard focus outlines */
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* Rule 7: Slashed zeros in monospace IDs and codes */
+  code, pre, .font-mono {
+    font-variant-numeric: tabular-nums slashed-zero;
+  }
+
+  /* Rule 17: Hang opening quotes with fallback */
+  blockquote, .hang-quote {
+    hanging-punctuation: first last;
+    text-indent: -0.45em;
+    padding-left: 0.45em;
+  }
 }
 
 @layer components {
+  .prose-measure {
+    max-width: 68ch;
+  }
+
   /* --- CARDS --- */
   .card {
-    @apply transition-all duration-300 ease-in-out;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
     background: var(--bg-secondary);
     border: 1px solid var(--border);
     border-radius: 12px;
     padding: 24px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 6px 20px rgba(20, 44, 53, 0.35);
   }
-  
+
   .card:hover {
     border-color: var(--border-light);
     box-shadow: var(--glow-primary);
@@ -107,38 +133,48 @@
     transform: translateY(-2px);
   }
 
-  /* --- BUTTONS --- */
+  /* --- BUTTONS (Rule 5: button on one line; Accent on clickable actions) --- */
   .btn-primary {
-    @apply transition-all duration-200 ease-in-out;
-    background: var(--primary);
-    color: white;
+    transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    background: var(--accent);
+    color: var(--text-inverse);
     font-family: var(--font-body);
-    font-size: var(--text-sm);
+    font-size: 0.875rem;
     font-weight: 600;
     letter-spacing: 0.02em;
-    padding: 12px 28px;
+    padding: 12px 24px;
     border: none;
     border-radius: 8px;
     cursor: pointer;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
   }
-  .btn-primary:hover { 
-    background: var(--primary-light);
+  .btn-primary:hover {
+    background: var(--accent-light);
     transform: translateY(-1px);
-    box-shadow: 0 8px 16px rgba(59, 130, 246, 0.3);
+    box-shadow: 0 8px 18px rgba(20, 44, 53, 0.45);
   }
   .btn-primary:active { transform: translateY(0); }
 
   .btn-secondary {
-    @apply transition-all duration-200 ease-in-out;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
     background: transparent;
     color: var(--primary-light);
     border: 1px solid var(--primary);
     font-family: var(--font-body);
-    font-size: var(--text-sm);
+    font-size: 0.875rem;
     font-weight: 500;
-    padding: 10px 24px;
+    padding: 10px 20px;
     border-radius: 8px;
     cursor: pointer;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
   }
   .btn-secondary:hover {
     background: var(--primary-glow);
@@ -146,60 +182,92 @@
   }
 
   .btn-accent {
-    @apply transition-all duration-200 ease-in-out;
+    transition: background-color 0.15s ease, box-shadow 0.15s ease;
     background: var(--accent);
-    color: white;
+    color: var(--text-inverse);
     font-family: var(--font-body);
-    font-size: var(--text-sm);
+    font-size: 0.875rem;
     font-weight: 600;
-    padding: 12px 28px;
+    padding: 12px 24px;
     border: none;
     border-radius: 8px;
     cursor: pointer;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
   }
-  .btn-accent:hover { 
+  .btn-accent:hover {
     background: var(--accent-light);
-    box-shadow: 0 8px 16px rgba(34, 197, 94, 0.3);
+    box-shadow: var(--glow-accent);
   }
 
   /* --- BADGES --- */
-  .badge { 
-    font-family: var(--font-mono); 
-    font-size: 0.7rem; 
+  .badge {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
     letter-spacing: 0.04em;
-    text-transform: uppercase; 
-    padding: 4px 12px; 
-    border-radius: 99px; 
-    font-weight: 600;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 99px;
+    font-weight: 500;
     display: inline-flex;
     align-items: center;
     gap: 6px;
+    white-space: nowrap;
   }
-  .badge--pending   { background: rgba(245, 158, 11, 0.1); color: var(--warning); border: 1px solid rgba(245, 158, 11, 0.2); }
-  .badge--released  { background: rgba(34, 197, 94, 0.1);  color: var(--success); border: 1px solid rgba(34, 197, 94, 0.2); }
-  .badge--disputed  { background: rgba(239, 68, 68, 0.1);  color: var(--danger);  border: 1px solid rgba(239, 68, 68, 0.2); }
-  .badge--active    { background: rgba(59, 130, 246, 0.1);  color: var(--primary-light); border: 1px solid rgba(59, 130, 246, 0.2); }
+  .badge--pending   { background: rgba(217, 155, 56, 0.12); color: var(--warning); border: 1px solid rgba(217, 155, 56, 0.28); }
+  .badge--released  { background: rgba(52, 116, 138, 0.16); color: var(--primary-light); border: 1px solid rgba(158, 194, 207, 0.28); }
+  .badge--disputed  { background: rgba(214, 93, 93, 0.14);  color: var(--danger);  border: 1px solid rgba(214, 93, 93, 0.28); }
+  .badge--active    { background: rgba(52, 116, 138, 0.16); color: var(--primary-light); border: 1px solid rgba(52, 116, 138, 0.35); }
 
   /* --- UTILITIES --- */
   .glass-card {
-    background: rgba(17, 24, 39, 0.7);
-    backdrop-filter: blur(16px);
+    background: rgba(21, 27, 31, 0.82);
+    backdrop-filter: blur(14px);
     border: 1px solid var(--border-light);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 8px 30px rgba(20, 44, 53, 0.42);
   }
-  
+
   .text-gradient {
-    background: var(--gradient-primary);
+    background: linear-gradient(135deg, var(--text-primary), var(--primary-light));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
+
+  /* Rule 8 & Task 13: Fade related elements as one group */
+  .fade-group {
+    animation: fadeGroupIn 180ms ease-out both;
+  }
 }
 
-/* Custom transitions and scrollbars */
+@keyframes fadeGroupIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Rule 3 & Task 13: Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Scrollbar */
 ::-webkit-scrollbar { width: 10px; }
 ::-webkit-scrollbar-track { background: var(--bg-primary); }
-::-webkit-scrollbar-thumb { 
-  background: var(--bg-elevated); 
+::-webkit-scrollbar-thumb {
+  background: var(--bg-elevated);
   border-radius: 10px;
   border: 2px solid var(--bg-primary);
 }

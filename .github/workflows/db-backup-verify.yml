@@ -1,0 +1,52 @@
+name: DB Backup & Restore Verification
+
+on:
+  schedule:
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+  push:
+    branches: [ "main" ]
+    paths:
+      - 'backend/prisma/schema.prisma'
+      - 'scripts/db-backup.sh'
+      - '.github/workflows/db-backup-verify.yml'
+
+jobs:
+  backup-restore-test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: fairpay
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install PostgreSQL client
+        run: sudo apt-get update && sudo apt-get install -y postgresql-client
+      - name: Push Prisma schema & seed
+        working-directory: ./backend
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/fairpay
+          DIRECT_URL: postgresql://postgres:postgres@localhost:5432/fairpay
+        run: |
+          npm ci
+          npx prisma db push
+          npm run seed
+      - name: Run backup and verify restore
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/fairpay
+        run: |
+          chmod +x ./scripts/db-backup.sh
+          ./scripts/db-backup.sh --verify-restore

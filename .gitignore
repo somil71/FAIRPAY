@@ -9,3 +9,5 @@ coverage/
 contracts/artifacts/
 contracts/cache/
 contracts/typechain-types/
+backups/
+target/

@@ -5,6 +5,7 @@
     "dev": "ts-node-dev src/index.ts",
     "dev:worker": "ts-node-dev src/workers/index.ts",
     "build": "tsc",
+    "test": "npm run build && node --test dist/__tests__/integration.test.js",
     "start": "node dist/index.js",
     "start:worker": "node dist/workers/index.js",
     "db:push": "prisma db push",
@@ -33,7 +34,6 @@
     "multer": "^2.1.1",
     "node-fetch": "^2.7.0",
     "rate-limit-redis": "^4.3.1",
-    "web3.storage": "^4.5.5",
     "zod": "^4.3.6"
   },
   "devDependencies": {

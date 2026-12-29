@@ -1,0 +1,18 @@
+[package]
+name = "fairpay-core"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Zero-dependency FairPay milestone escrow, negotiation, conflict protection, and concurrent verification core engine"
+
+[lib]
+name = "fairpay_core"
+path = "src/lib.rs"
+
+[[bin]]
+name = "fairpay-demo"
+path = "src/bin/demo.rs"
+
+[dependencies]
+
+[dev-dependencies]

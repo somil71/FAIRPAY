@@ -6,6 +6,8 @@ import { api, ApiError } from "@/lib/api";
 import { useAccount } from "wagmi";
 import { fromWeiString } from "@/lib/bigintUtils";
 import { Badge } from "@/components/ui/Badge";
+import { CardSkeleton } from "@/components/ui/Skeleton";
+import { EmptyState } from "@/components/ui/EmptyState";
 
 interface ApiContract {
   id:                string;
@@ -103,28 +105,31 @@ export default function ContractsLedger() {
       </nav>
 
       {/* Ledger Grid */}
-      <section className="grid grid-cols-1 gap-8">
+      <section className="grid grid-cols-1 gap-6">
         {loading ? (
-          <div className="h-80 flex flex-col items-center justify-center text-center gap-6 opacity-50">
-            <span className="text-xl animate-pulse">Loading contracts...</span>
-          </div>
+          <>
+            <CardSkeleton />
+            <CardSkeleton />
+          </>
         ) : error ? (
-          <div className="h-80 flex flex-col items-center justify-center text-center gap-6 opacity-30 border-2 border-dashed border-[var(--border)] rounded-3xl">
-             <span className="text-6xl">⚠️</span>
-             <p className="text-xl font-bold tracking-tight text-[var(--text-muted)] uppercase">Failed to load contracts</p>
-             <p className="text-sm text-[var(--text-muted)]">{error}</p>
-             <button onClick={fetchContracts} className="btn-secondary px-8 py-2">Retry</button>
+          <div role="alert" className="card flex flex-col items-start gap-4 border-[var(--danger)]">
+            <h3 className="text-lg font-bold text-[var(--danger)]">Could not load contracts</h3>
+            <p className="prose-measure text-sm text-[var(--text-secondary)]">
+              {error}. Check that the backend API is running or switch to Local Sandbox, then retry.
+            </p>
+            <button type="button" onClick={fetchContracts} className="btn-secondary">Retry</button>
           </div>
         ) : filtered.length === 0 ? (
-          <div className="h-80 flex flex-col items-center justify-center text-center gap-6 opacity-30 border-2 border-dashed border-[var(--border)] rounded-3xl">
-             <span className="text-6xl">📡</span>
-             <p className="text-xl font-bold tracking-tight text-[var(--text-muted)] uppercase">
-               {contracts.length === 0 ? 'No contracts yet' : 'No records found for this query'}
-             </p>
-             {contracts.length === 0 && (
-               <Link href="/create" className="btn-primary px-8 py-2 mt-4">Create Your First Contract</Link>
-             )}
-          </div>
+          <EmptyState
+            title={contracts.length === 0 ? "No contracts yet" : "No matching contracts"}
+            description={
+              contracts.length === 0
+                ? "Create your first milestone contract or test the flow in the Live Sandbox."
+                : "Try clearing your filter or switching tabs to view all active contracts."
+            }
+            actionLabel={contracts.length === 0 ? "Create Contract" : "Try Live Sandbox"}
+            actionHref={contracts.length === 0 ? "/create" : "/sandbox"}
+          />
         ) : (
           filtered.map((c) => {
             const completedCount = c.milestones.filter(m => m.status === 'Released' || m.status === 'RELEASED').length;
@@ -132,8 +137,8 @@ export default function ContractsLedger() {
             const pct = totalMilestones > 0 ? Math.round((completedCount / totalMilestones) * 100) : 0;
 
             return (
-              <div key={c.id} className="card p-10 group hover:border-[var(--primary)]/40 transition-all flex flex-col md:flex-row gap-12 items-start md:items-center bg-[var(--bg-secondary)] border-[var(--border)] rounded-3xl shadow-xl relative overflow-hidden">
-                <div className="flex flex-col gap-2 min-w-[320px]">
+              <div key={c.id} className="card group hover:border-[var(--primary)]/40 transition-all flex flex-col md:flex-row gap-8 items-start md:items-center relative overflow-hidden">
+                <div className="flex flex-col gap-2 min-w-0 w-full md:w-auto md:min-w-[260px]">
                    <div className="flex items-center gap-4">
                       <span className="text-[10px] font-mono text-[var(--text-muted)] font-bold uppercase tracking-widest">ID: {c.id.slice(0, 8)}</span>
                       <Badge variant={c.status === 'Active' ? 'success' : c.status === 'Disputed' ? 'danger' : 'info'}>

@@ -7,6 +7,8 @@ import { api, ApiError } from '@/lib/api';
 import { fromWeiString } from '@/lib/bigintUtils';
 import { useAppStore }   from '@/store/appStore';
 import { useAccount } from 'wagmi';
+import { CardSkeleton } from '@/components/ui/Skeleton';
+import { EmptyState } from '@/components/ui/EmptyState';
 
 interface ApiJob {
   id:          string;
@@ -182,19 +184,19 @@ export default function JobBoard() {
             </div>
           ))
         ) : !loading && !error && jobs.length === 0 ? (
-          <div className="col-span-full h-80 flex flex-col items-center justify-center text-center gap-6 opacity-30 border-2 border-dashed border-[var(--border)] rounded-3xl">
-             <span className="text-6xl">📡</span>
-             <h3 className="text-2xl font-bold tracking-tight text-[var(--text-muted)] uppercase">No jobs match your search</h3>
-             {(search || category !== 'ALL') && (
-               <button className="btn-ghost" onClick={() => { setSearch(""); setCategory('ALL'); }}>
-                 Clear filters
-               </button>
-             )}
+          <div className="col-span-full">
+            <EmptyState
+              title="No jobs match your search"
+              description="Clear your search query or category filter, or post a new milestone contract directly."
+              actionLabel="Create Contract"
+              actionHref="/create"
+            />
           </div>
         ) : loading ? (
-           <div className="col-span-full h-80 flex flex-col items-center justify-center text-center gap-6 opacity-50">
-             <span className="text-xl animate-pulse">Loading Opportunities...</span>
-           </div>
+          <>
+            <CardSkeleton />
+            <CardSkeleton />
+          </>
         ) : null}
       </section>
 

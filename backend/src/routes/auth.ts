@@ -46,6 +46,12 @@ router.post("/login", async (req, res) => {
       sameSite: "lax",
       maxAge: 3600000 // 1 hour
     });
+    res.cookie("refreshToken", refreshToken, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      maxAge: 7 * 24 * 3600000 // 7 days
+    });
 
     res.json({ success: true, address });
   } catch (error) {
@@ -54,7 +60,13 @@ router.post("/login", async (req, res) => {
 });
 
 router.post("/logout", (req, res) => {
-  res.clearCookie("accessToken");
+  const cookieOpts = {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax" as const,
+  };
+  res.clearCookie("accessToken", cookieOpts);
+  res.clearCookie("refreshToken", cookieOpts);
   res.json({ success: true });
 });
 

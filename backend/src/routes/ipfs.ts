@@ -39,6 +39,7 @@ router.post('/upload', upload.single('file'), async (req, res) => {
       'https://api.pinata.cloud/pinning/pinFileToIPFS',
       {
         method:  'POST',
+        signal:  AbortSignal.timeout(15000),
         headers: {
           Authorization: `Bearer ${PINATA_JWT}`,
           ...formData.getHeaders(),

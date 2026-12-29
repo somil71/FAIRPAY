@@ -27,12 +27,12 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
       </div>
 
       {/* Main Content Area */}
-      <main className="flex-1 md:ml-[260px] pb-24 md:pb-8 relative flex flex-col">
+      <main className="flex-1 min-w-0 w-full md:ml-[260px] pb-24 md:pb-8 relative flex flex-col">
 
         {/* Subtle background grain or grid could go here */}
         <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/dark-matter.png')] opacity-[0.03] pointer-events-none" />
         
-        <div className="container mx-auto px-6 py-8 md:px-12 md:py-12 relative z-10 flex-1">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 py-6 md:px-12 md:py-12 relative z-10 flex-1 min-w-0">
           {children}
         </div>
       </main>

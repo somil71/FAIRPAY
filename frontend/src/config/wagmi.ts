@@ -1,6 +1,6 @@
 import { createConfig, http } from 'wagmi';
 import { base, baseSepolia, arbitrum, sepolia } from 'wagmi/chains';
-import { coinbaseWallet, injected, walletConnect, metaMask } from 'wagmi/connectors';
+import { coinbaseWallet, injected, walletConnect } from 'wagmi/connectors';
 
 const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
 const projectId = process.env.NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID || '00000000000000000000000000000000';
@@ -14,7 +14,6 @@ export const config = createConfig({
       preference: 'smartWalletOnly',
     }),
     injected(),
-    metaMask(),
     walletConnect({
       projectId,
       metadata: {
