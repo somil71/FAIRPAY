@@ -34,8 +34,23 @@ export default function Sidebar() {
   const { address, isConnected } = useAccount();
   const backendOnline = useAppStore((s) => s.backendConnected);
   const [mounted, setMounted] = useState(false);
+  const [isDark, setIsDark] = useState(false);
 
-  useEffect(() => setMounted(true), []);
+  useEffect(() => {
+    setMounted(true);
+    const saved = localStorage.getItem("fairpay-theme");
+    if (saved === "dark") {
+      document.documentElement.classList.add("dark");
+      setIsDark(true);
+    }
+  }, []);
+
+  const toggleTheme = () => {
+    const next = !isDark;
+    setIsDark(next);
+    document.documentElement.classList.toggle("dark", next);
+    localStorage.setItem("fairpay-theme", next ? "dark" : "light");
+  };
 
   return (
     <aside className="fixed left-0 top-0 h-screen w-[260px] bg-[#142C35] text-white border-r border-[#9EC2CF]/20 flex flex-col z-50">
@@ -120,6 +135,18 @@ export default function Sidebar() {
           );
         })}
       </nav>
+
+      {/* Theme Toggle */}
+      <div className="px-4 py-3 border-t border-[#9EC2CF]/20">
+        <button
+          type="button"
+          onClick={toggleTheme}
+          className="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-mono text-[#9EC2CF] bg-white/5 hover:bg-white/10 transition-colors"
+        >
+          <span>{isDark ? "☾ Dark Mode" : "☀ Light Mode"}</span>
+          <span className="text-[10px] uppercase tracking-wider opacity-80">Switch</span>
+        </button>
+      </div>
     </aside>
   );
 }

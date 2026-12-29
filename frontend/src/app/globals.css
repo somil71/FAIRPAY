@@ -33,6 +33,7 @@
   --info:    #34748A;
 
   /* Text Colors (Cool Charcoal family) */
+  --heading-color:  #142C35;
   --text-primary:   #1F292E;
   --text-secondary: #56646B;
   --text-muted:     #56646B;
@@ -76,6 +77,23 @@
   --glow-accent:  0 6px 18px rgba(20, 44, 53, 0.10);
 }
 
+html.dark {
+  --bg-primary:   #0E1215;
+  --bg-secondary: #151B1F;
+  --bg-elevated:  #1E262B;
+  --bg-input:     #151B1F;
+  --heading-color:  #E6ECEF;
+  --text-primary:   #E6ECEF;
+  --text-secondary: #9BA6AD;
+  --text-muted:     #9BA6AD;
+  --border:       #1E262B;
+  --border-light: #2D3840;
+  --released:     #2EA066;
+  --held:         #D49A3A;
+  --dispute:      #D9534F;
+  --glow-primary: 0 8px 24px rgba(20, 44, 53, 0.45), 0 1px 3px rgba(20, 44, 53, 0.35);
+}
+
 @layer base {
   html, body {
     max-width: 100vw;
@@ -92,7 +110,7 @@
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
-    color: var(--primary-dark);
+    color: var(--heading-color);
     font-weight: 700;
   }
 
