@@ -3,6 +3,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import WalletButton from "./WalletButton";
+import { FairPayLogo } from "@/components/shared/FairPayLogo";
 import { useAccount } from "wagmi";
 import { useAppStore } from "@/store/appStore";
 
@@ -55,18 +56,8 @@ export default function Sidebar() {
     <aside className="fixed left-0 top-0 h-screen w-[260px] bg-[#142C35] text-white border-r border-[#9EC2CF]/20 flex flex-col z-50">
       {/* Brand */}
       <div className="px-5 py-4 border-b border-[#9EC2CF]/20 flex items-center justify-between gap-3">
-        <Link href="/" className="flex items-center gap-3 text-white">
-          <div className="w-9 h-9 bg-[#34748A] border border-[#9EC2CF]/40 rounded-lg flex items-center justify-center text-white font-display font-bold text-lg">
-            FP
-          </div>
-          <div className="flex flex-col">
-            <span className="font-display text-lg font-bold tracking-tight text-white">
-              FairPay
-            </span>
-            <span className="text-[11px] font-mono text-[#9EC2CF]">
-              Milestone Escrow
-            </span>
-          </div>
+        <Link href="/" className="text-white">
+          <FairPayLogo size={34} />
         </Link>
         {mounted && (
           <span

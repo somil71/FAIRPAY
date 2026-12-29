@@ -3,6 +3,58 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { MoneyRail } from "@/components/shared/MoneyRail";
 import { StatusBadge } from "@/components/shared/StatusBadge";
+import { FairPayLogo } from "@/components/shared/FairPayLogo";
+
+const WORKSPACE_MILESTONES = [
+  {
+    id: "M1",
+    title: "API Schema & Core Auth",
+    amount: "$1,000",
+    kind: "released" as const,
+    label: "Released",
+    detail: "SHA-256 verified · Paid to 0x4a5b...2a3b",
+  },
+  {
+    id: "M2",
+    title: "Checkout & Webhook Sync",
+    amount: "$1,200",
+    kind: "held" as const,
+    label: "48h Review",
+    detail: "Auto-releases Dec 31, 2026 · 18:00 UTC if silent",
+  },
+  {
+    id: "M3",
+    title: "UI Polish & Docs",
+    amount: "$800",
+    kind: "locked" as const,
+    label: "Locked",
+    detail: "Reserved in container · Unilateral clawback blocked",
+  },
+];
+
+const PRODUCT_SURFACES = [
+  {
+    tag: "01 · Live Checkout",
+    title: "Interactive Sandbox",
+    desc: "Fund a $250 test milestone with Base Sepolia USDC or Stripe Test Card, trigger a 20% partial dispute, and inspect the settlement receipt.",
+    href: "/sandbox",
+    cta: "Open Sandbox",
+  },
+  {
+    tag: "02 · Verification",
+    title: "12-Project Concurrent Engine",
+    desc: "Isolated per-project Rust vaults verify SHA-256 deliverables in parallel at $0 gas—slow projects never block healthy ones.",
+    href: "/how-it-works",
+    cta: "See Timeline",
+  },
+  {
+    tag: "03 · Transparency",
+    title: "Zero Hidden Cuts",
+    desc: "0% FairPay platform fee during beta, sponsored Passkey gas on Base, and exact worked examples before you lock a cent.",
+    href: "/pricing",
+    cta: "View Pricing",
+  },
+];
 
 const FAQ_ITEMS = [
   {
@@ -23,57 +75,130 @@ export default function HomePage() {
   const [roleView, setRoleView] = useState<"client" | "developer">("client");
 
   return (
-    <div className="flex flex-col gap-12 py-2">
-      {/* Hero */}
-      <section className="flex flex-col gap-6">
-        <div className="flex flex-wrap items-center gap-3">
-          <span className="highlight-pill">★ Live Beta Sandbox Ready</span>
-          <span className="text-xs font-mono text-[var(--text-secondary)]">
-            Zero user gas · Deterministic settlement
-          </span>
+    <div className="flex flex-col gap-14 py-2">
+      {/* Top Brand + Hero + Product Placement */}
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div className="lg:col-span-6 flex flex-col gap-6">
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="highlight-pill">★ Zero User Gas · 48h Anti-Ghosting</span>
+          </div>
+
+          <h1 className="font-[family-name:var(--font-serif)] text-4xl sm:text-5xl font-bold tracking-tight leading-[1.1] text-[var(--heading-color)]">
+            Milestone escrow that never leaves a developer stranded.
+          </h1>
+
+          <p className="prose-measure text-base text-[var(--text-secondary)]">
+            Clients and developers agree on costs and milestones upfront. Funds sit in isolated containers, deliverables verify objectively, and approved work releases automatically—even if someone stops replying.
+          </p>
+
+          <div className="flex flex-wrap items-center gap-3 pt-1">
+            <Link href="/sandbox" className="btn-primary">
+              Try Live Sandbox
+            </Link>
+            <Link href="/onboarding" className="btn-secondary">
+              Choose Your Role
+            </Link>
+            <Link href="/create" className="btn-secondary">
+              Create Contract
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-3 gap-4 pt-4 border-t border-[var(--border)] font-mono text-xs">
+            <div>
+              <div className="text-[var(--text-secondary)]">PLATFORM FEE</div>
+              <div className="text-base font-bold text-[var(--released)] mt-0.5">0% Beta</div>
+            </div>
+            <div>
+              <div className="text-[var(--text-secondary)]">AUTO-RELEASE</div>
+              <div className="text-base font-bold text-[var(--heading-color)] mt-0.5">48 Hours</div>
+            </div>
+            <div>
+              <div className="text-[var(--text-secondary)]">DISPUTE MODEL</div>
+              <div className="text-base font-bold text-[var(--info)] mt-0.5">Partial Split</div>
+            </div>
+          </div>
         </div>
 
-        <h1 className="font-[family-name:var(--font-serif)] text-4xl sm:text-5xl font-bold tracking-tight leading-[1.12] text-[var(--heading-color)] max-w-3xl">
-          Milestone escrow that never leaves a developer stranded.
-        </h1>
+        {/* Product Placement: Embedded Live Workspace Frame */}
+        <div className="lg:col-span-6 flex flex-col gap-4">
+          <div className="rounded-xl border border-[var(--border-light)] bg-[var(--bg-secondary)] shadow-[var(--glow-primary)] overflow-hidden">
+            {/* Window Chrome */}
+            <div className="px-4 py-3 bg-[#142C35] border-b border-[#9EC2CF]/20 flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <FairPayLogo size={22} showWordmark={false} />
+                <span className="font-mono text-xs font-semibold text-white">
+                  app.fairpay / contracts / #FP-1042
+                </span>
+              </div>
+              <StatusBadge kind="held" label="Ends Dec 31, 2026 · 18:00 UTC" />
+            </div>
 
-        <p className="prose-measure text-base text-[var(--text-secondary)]">
-          See exactly how much is locked, where it is held, what happens next, and when it releases—before you commit a dollar.
-        </p>
+            <div className="p-4 sm:p-5 flex flex-col gap-4">
+              <MoneyRail
+                totalUsd={3000}
+                releasedUsd={1000}
+                lockedUsd={2000}
+                interactive
+                label="Interactive Money Rail · Drag Partial Dispute"
+              />
 
-        <div className="flex flex-wrap items-center gap-3">
-          <Link href="/sandbox" className="btn-primary">
-            Try Live Sandbox
-          </Link>
-          <Link href="/onboarding" className="btn-secondary">
-            Choose Your Role
-          </Link>
-          <Link href="/pricing" className="btn-secondary">
-            View Fees
-          </Link>
+              <div className="flex flex-col gap-2.5">
+                {WORKSPACE_MILESTONES.map((m) => (
+                  <div
+                    key={m.id}
+                    className="p-3.5 rounded-lg bg-[var(--bg-primary)] border border-[var(--border)] flex flex-wrap items-center justify-between gap-3"
+                  >
+                    <div className="flex flex-col gap-0.5 min-w-0">
+                      <div className="flex items-center gap-2">
+                        <span className="font-mono text-xs font-bold text-[var(--info)]">{m.id}</span>
+                        <span className="text-sm font-semibold text-[var(--heading-color)] truncate">
+                          {m.title}
+                        </span>
+                      </div>
+                      <span className="text-xs text-[var(--text-secondary)]">{m.detail}</span>
+                    </div>
+                    <div className="flex items-center gap-3 shrink-0">
+                      <span className="font-mono text-sm font-bold text-[var(--heading-color)] tabular-nums">
+                        {m.amount}
+                      </span>
+                      <StatusBadge kind={m.kind} label={m.label} />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Signature Element: Interactive Money Rail */}
-      <section className="flex flex-col gap-4">
+      {/* Product Placement Strip */}
+      <section className="flex flex-col gap-5">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
-            <h2 className="text-xl font-bold text-[var(--heading-color)]">
-              Interactive Money Rail
-            </h2>
-            <p className="text-sm text-[var(--text-secondary)]">
-              Drag the dispute slider to see how FairPay splits a $3,000 contract ($1,000 already released, $2,000 in active review).
-            </p>
+            <span className="font-mono text-xs uppercase tracking-wider text-[var(--info)]">
+              Inside the Product
+            </span>
+            <h2 className="text-2xl font-bold mt-1">Explore FairPay Live</h2>
           </div>
-          <StatusBadge kind="held" label="Ends Dec 31, 2026 · 18:00 UTC" />
+          <Link href="/security" className="text-sm font-semibold underline">
+            Security &amp; Beta Limits →
+          </Link>
         </div>
-        <MoneyRail
-          totalUsd={3000}
-          releasedUsd={1000}
-          lockedUsd={2000}
-          interactive
-          label="Contract #FP-1042 · Live Split Preview"
-        />
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {PRODUCT_SURFACES.map((p) => (
+            <div key={p.title} className="card flex flex-col justify-between gap-4">
+              <div className="flex flex-col gap-2">
+                <span className="font-mono text-xs font-semibold text-[var(--info)]">{p.tag}</span>
+                <h3 className="text-lg font-bold">{p.title}</h3>
+                <p className="text-sm text-[var(--text-secondary)]">{p.desc}</p>
+              </div>
+              <Link href={p.href} className="btn-secondary w-fit">
+                {p.cta}
+              </Link>
+            </div>
+          ))}
+        </div>
       </section>
 
       {/* Both Roles: Client vs Developer */}
@@ -143,33 +268,6 @@ export default function HomePage() {
         )}
       </section>
 
-      {/* Protections & Fees Summary */}
-      <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="card flex flex-col gap-3">
-          <h2 className="text-lg font-bold">Core Protections</h2>
-          <ul className="space-y-2 text-sm text-[var(--text-secondary)]">
-            <li>• Exact conservation: <span className="font-mono text-[var(--text-primary)]">Deposited = Released + Locked + Refunded</span></li>
-            <li>• Staked dispute bonds deter bad-faith freezes and pay arbitration fees</li>
-            <li>• Timeout escalation if an arbitrator stalls past the ruling window</li>
-          </ul>
-          <Link href="/security" className="text-sm font-semibold underline mt-1">
-            Read Security &amp; Limits →
-          </Link>
-        </div>
-
-        <div className="card flex flex-col gap-3">
-          <h2 className="text-lg font-bold">Transparent Fees</h2>
-          <ul className="space-y-2 text-sm text-[var(--text-secondary)]">
-            <li>• Off-chain Rust verification &amp; local simulation: <span className="font-mono text-[#1B7F4B] font-semibold">$0.00</span></li>
-            <li>• Passkey Smart Wallet gas on Base: <span className="font-mono text-[#1B7F4B] font-semibold">$0 user gas</span> (sponsored)</li>
-            <li>• Platform fee on milestone release: <span className="font-mono text-[var(--text-primary)] font-semibold">0% in Beta</span></li>
-          </ul>
-          <Link href="/pricing" className="text-sm font-semibold underline mt-1">
-            See Worked $3,000 Example →
-          </Link>
-        </div>
-      </section>
-
       {/* FAQ */}
       <section className="card flex flex-col gap-4">
         <h2 className="text-xl font-bold">Frequently Asked Questions</h2>
@@ -183,9 +281,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Footer */}
+      {/* Brand Footer */}
       <footer className="border-t border-[var(--border)] pt-6 pb-4 flex flex-wrap items-center justify-between gap-4 text-xs text-[var(--text-secondary)]">
-        <span className="font-mono text-[var(--heading-color)] font-semibold">FairPay · Milestone Escrow</span>
+        <FairPayLogo size={26} subtitle="Deterministic Milestone Escrow" />
         <div className="flex flex-wrap gap-5">
           <Link href="/how-it-works">How It Works</Link>
           <Link href="/pricing">Pricing</Link>
