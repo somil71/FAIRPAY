@@ -159,8 +159,11 @@ export default function SandboxCheckoutPage() {
             <div className="text-xs font-mono text-[var(--text-secondary)]">
               Updated:{" "}
               {new Intl.DateTimeFormat("en-US", {
-                dateStyle: "medium",
-                timeStyle: "short",
+                year: "numeric",
+                month: "short",
+                day: "numeric",
+                hour: "2-digit",
+                minute: "2-digit",
                 timeZoneName: "short",
               }).format(new Date(escrow.updatedAt))}
             </div>
