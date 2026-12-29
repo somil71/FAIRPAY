@@ -83,18 +83,18 @@ export function MoneyRail({
       </div>
 
       {/* Status Legend (Always colour + icon + label + aligned amount) */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono tabular-nums">
-        <div className="flex items-center justify-between sm:justify-start gap-2 px-3 py-2 rounded-lg bg-[#1B7F4B]/15 text-[var(--released)] font-semibold">
-          <span>✓ Released</span>
-          <span>{fmt(effectiveReleased)}</span>
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-mono tabular-nums">
+        <div className="flex flex-col gap-0.5 px-3 py-2 rounded-lg bg-[#1B7F4B]/15 text-[var(--released)] font-semibold min-w-0">
+          <span className="truncate">✓ Released</span>
+          <span className="text-sm font-bold">{fmt(effectiveReleased)}</span>
         </div>
-        <div className="flex items-center justify-between sm:justify-start gap-2 px-3 py-2 rounded-lg bg-[#34748A]/15 text-[var(--info)] font-semibold">
-          <span>● Locked</span>
-          <span>{fmt(effectiveLocked)}</span>
+        <div className="flex flex-col gap-0.5 px-3 py-2 rounded-lg bg-[#34748A]/15 text-[var(--info)] font-semibold min-w-0">
+          <span className="truncate">● Locked</span>
+          <span className="text-sm font-bold">{fmt(effectiveLocked)}</span>
         </div>
-        <div className="flex items-center justify-between sm:justify-start gap-2 px-3 py-2 rounded-lg bg-[#925F00]/15 text-[var(--held)] font-semibold">
-          <span>◷ Held · {interactive ? `${disputePct}%` : `${disputedBarPct}%`}</span>
-          <span>{fmt(effectiveDisputed)}</span>
+        <div className="flex flex-col gap-0.5 px-3 py-2 rounded-lg bg-[#925F00]/15 text-[var(--held)] font-semibold min-w-0">
+          <span className="truncate">◷ Held · {interactive ? `${disputePct}%` : `${disputedBarPct}%`}</span>
+          <span className="text-sm font-bold">{fmt(effectiveDisputed)}</span>
         </div>
       </div>
 
