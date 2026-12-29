@@ -41,7 +41,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`scroll-smooth ${inter.variable} ${ibmMono.variable} ${playfair.variable}`}>
+    <html lang="en" className={`dark scroll-smooth ${inter.variable} ${ibmMono.variable} ${playfair.variable}`}>
       <body className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)] antialiased overflow-x-hidden selection:bg-[var(--primary-soft)] selection:text-[var(--primary-dark)]">
         <Providers>
           <WalletInitializer />

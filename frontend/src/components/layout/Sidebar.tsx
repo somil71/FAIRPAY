@@ -34,15 +34,14 @@ export default function Sidebar() {
   const { address, isConnected } = useAccount();
   const backendOnline = useAppStore((s) => s.backendConnected);
   const [mounted, setMounted] = useState(false);
-  const [isDark, setIsDark] = useState(false);
+  const [isDark, setIsDark] = useState(true);
 
   useEffect(() => {
     setMounted(true);
     const saved = localStorage.getItem("fairpay-theme");
-    if (saved === "dark") {
-      document.documentElement.classList.add("dark");
-      setIsDark(true);
-    }
+    const useDark = saved !== "light";
+    document.documentElement.classList.toggle("dark", useDark);
+    setIsDark(useDark);
   }, []);
 
   const toggleTheme = () => {

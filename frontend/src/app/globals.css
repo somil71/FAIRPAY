@@ -82,16 +82,24 @@ html.dark {
   --bg-secondary: #151B1F;
   --bg-elevated:  #1E262B;
   --bg-input:     #151B1F;
+  --bg-deep:      #0E1215;
+  --bg-base:      #151B1F;
+  --bg-raised:    #1E262B;
+  --bg-surface:   #151B1F;
+  --void:         #0E1215;
   --heading-color:  #E6ECEF;
   --text-primary:   #E6ECEF;
   --text-secondary: #9BA6AD;
   --text-muted:     #9BA6AD;
-  --border:       #1E262B;
-  --border-light: #2D3840;
-  --released:     #2EA066;
-  --held:         #D49A3A;
-  --dispute:      #D9534F;
-  --glow-primary: 0 8px 24px rgba(20, 44, 53, 0.45), 0 1px 3px rgba(20, 44, 53, 0.35);
+  --border:         #1E262B;
+  --border-light:   #2D3840;
+  --border-subtle:  #1E262B;
+  --border-default: #2D3840;
+  --info:           #9EC2CF;
+  --released:       #2EA066;
+  --held:           #D49A3A;
+  --dispute:        #E06C65;
+  --glow-primary: 0 8px 24px rgba(10, 18, 22, 0.5), 0 1px 3px rgba(10, 18, 22, 0.4);
 }
 
 @layer base {
@@ -182,8 +190,8 @@ html.dark {
 
   .btn-secondary {
     transition: background-color 0.15s ease, border-color 0.15s ease;
-    background: #FFFFFF;
-    color: var(--primary-dark);
+    background: var(--bg-secondary);
+    color: var(--heading-color);
     border: 1px solid var(--border-light);
     font-family: var(--font-body);
     font-size: 0.875rem;

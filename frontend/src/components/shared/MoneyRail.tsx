@@ -49,7 +49,7 @@ export function MoneyRail({
         <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
           {label}
         </span>
-        <span className="font-mono text-sm font-bold text-[var(--primary-dark)] tabular-nums">
+        <span className="font-mono text-sm font-bold text-[var(--heading-color)] tabular-nums">
           Total: {fmt(totalUsd)}
         </span>
       </div>
@@ -84,15 +84,15 @@ export function MoneyRail({
 
       {/* Status Legend (Always colour + icon + label + aligned amount) */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono tabular-nums">
-        <div className="flex items-center justify-between sm:justify-start gap-2 px-3 py-2 rounded-lg bg-[#1B7F4B]/10 text-[#1B7F4B] font-semibold">
+        <div className="flex items-center justify-between sm:justify-start gap-2 px-3 py-2 rounded-lg bg-[#1B7F4B]/15 text-[var(--released)] font-semibold">
           <span>✓ Released</span>
           <span>{fmt(effectiveReleased)}</span>
         </div>
-        <div className="flex items-center justify-between sm:justify-start gap-2 px-3 py-2 rounded-lg bg-[#34748A]/10 text-[#34748A] font-semibold">
+        <div className="flex items-center justify-between sm:justify-start gap-2 px-3 py-2 rounded-lg bg-[#34748A]/15 text-[var(--info)] font-semibold">
           <span>● Locked</span>
           <span>{fmt(effectiveLocked)}</span>
         </div>
-        <div className="flex items-center justify-between sm:justify-start gap-2 px-3 py-2 rounded-lg bg-[#925F00]/10 text-[#925F00] font-semibold">
+        <div className="flex items-center justify-between sm:justify-start gap-2 px-3 py-2 rounded-lg bg-[#925F00]/15 text-[var(--held)] font-semibold">
           <span>◷ Held · {interactive ? `${disputePct}%` : `${disputedBarPct}%`}</span>
           <span>{fmt(effectiveDisputed)}</span>
         </div>
@@ -101,7 +101,7 @@ export function MoneyRail({
       {interactive && (
         <div className="pt-2 border-t border-[var(--border)] flex flex-col gap-2 select-none">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-            <label htmlFor="money-rail-slider" className="font-semibold text-[var(--primary-dark)]">
+            <label htmlFor="money-rail-slider" className="font-semibold text-[var(--heading-color)]">
               Drag partial dispute percentage: {disputePct}%
             </label>
             <span className="font-mono text-[var(--text-secondary)]">

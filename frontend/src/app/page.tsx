@@ -33,7 +33,7 @@ export default function HomePage() {
           </span>
         </div>
 
-        <h1 className="font-[family-name:var(--font-serif)] text-4xl sm:text-5xl font-bold tracking-tight leading-[1.12] text-[#142C35] max-w-3xl">
+        <h1 className="font-[family-name:var(--font-serif)] text-4xl sm:text-5xl font-bold tracking-tight leading-[1.12] text-[var(--heading-color)] max-w-3xl">
           Milestone escrow that never leaves a developer stranded.
         </h1>
 
@@ -58,7 +58,7 @@ export default function HomePage() {
       <section className="flex flex-col gap-4">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
-            <h2 className="text-xl font-bold text-[#142C35]">
+            <h2 className="text-xl font-bold text-[var(--heading-color)]">
               Interactive Money Rail
             </h2>
             <p className="text-sm text-[var(--text-secondary)]">
@@ -176,7 +176,7 @@ export default function HomePage() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {FAQ_ITEMS.map((item) => (
             <div key={item.q} className="flex flex-col gap-1.5">
-              <h3 className="text-sm font-bold text-[#142C35]">{item.q}</h3>
+              <h3 className="text-sm font-bold text-[var(--heading-color)]">{item.q}</h3>
               <p className="text-sm text-[var(--text-secondary)]">{item.a}</p>
             </div>
           ))}
@@ -185,7 +185,7 @@ export default function HomePage() {
 
       {/* Footer */}
       <footer className="border-t border-[var(--border)] pt-6 pb-4 flex flex-wrap items-center justify-between gap-4 text-xs text-[var(--text-secondary)]">
-        <span className="font-mono text-[#142C35] font-semibold">FairPay · Milestone Escrow</span>
+        <span className="font-mono text-[var(--heading-color)] font-semibold">FairPay · Milestone Escrow</span>
         <div className="flex flex-wrap gap-5">
           <Link href="/how-it-works">How It Works</Link>
           <Link href="/pricing">Pricing</Link>
